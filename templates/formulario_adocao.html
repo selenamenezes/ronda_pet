@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário de Adoção - Ronda PET</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h2>🐾 Formulário de Adoção</h2>
+
+    <form method="POST" action="{{ url_for('formulario_adocao') }}">
+      <fieldset>
+        <legend>Dados do Adotante</legend>
+        <label>Nome completo:</label>
+        <input type="text" value="{{ usuario.nome }}" readonly>
+
+        <label>Endereço:</label>
+        <input type="text" value="{{ usuario.endereco }}" readonly>
+
+        <label>RG:</label>
+        <input type="text" name="rg" placeholder="Digite seu RG" required>
+
+        <label>CPF:</label>
+        <input type="text" name="cpf" placeholder="Digite seu CPF" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Escolha o Pet</legend>
+        <label>Selecione o Pet:</label>
+        <select name="pet_id" required>
+          <option value="">-- Selecione --</option>
+          {% for pet in pets %}
+            <option value="{{ pet.id_pet }}">
+              {{ pet.nome }} - {{ pet.especie }} ({{ pet.genero }})
+            </option>
+          {% endfor %}
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Informações da Adoção</legend>
+        <label>Doado por:</label>
+        <input type="text" name="doado_por" placeholder="Responsável pela doação" required>
+
+        <label>Testemunha:</label>
+        <input type="text" name="testemunha" placeholder="Nome da testemunha" required>
+      </fieldset>
+
+      <button type="submit" class="btn">Concluir Adoção</button>
+    </form>
+  </main>
+</body>
+</html>

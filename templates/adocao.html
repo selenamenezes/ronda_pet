@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Adoção - Ronda Pet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_form_interesse.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon_pata.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="site">
+        <!-- Header igual ao da segunda imagem -->
+        <header>
+            <div class="brand">
+                <div class="left-section">
+                    <div class="logo"></div>
+                    <div class="brand-name">RONDA PET</div>
+                </div>
+                <nav>
+                    <div class="nav-links">
+                        {% if session.get('user_id') %}
+                        <a href="{{ url_for('index') }}">Home</a>
+                        {% else %}
+                        <a href="{{ url_for('index') }}">Home</a>
+                        {% endif %}
+                        <a href="{{ url_for('quero_ajudar') }}">Quero Ajudar</a>
+                        <a href="{{ url_for('eventos') }}">Eventos</a>
+                        {% if session.get('user_id') %}
+                        <!-- Usuário logado -->
+                        <a class="sair" href="{{ url_for('logout') }}">Sair</a>
+                        <!--<a class="cta" href="{{ url_for('formulario_adocao') }}">🐾 Quero Adotar</a>-->
+                        {% else %}
+                        <!-- Usuário NÃO logado -->
+                        <a href="{{ url_for('login') }}">Login</a>
+                        <a class="cta" href="#" onclick="alert('Você precisa estar logado para adotar!');">🐾 Quero Adotar</a>
+                        {% endif %}
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal com formulário centralizado -->
+        <main class="main-content">
+            <div class="form-container">
+                <h1 id="titulo_adotar_f">Formulário de Interesse em Adoção</h1>
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="alert-success">{{ message }}</div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+                {% endwith %}
+                <form id="adoptionForm" method="POST" action="{{ url_for('formulario_interesse', pet_id=pet.id_pet) }}">
+                    <div class="form-group">
+                        <label for="petName" class="required">Nome do Pet:</label>
+                        <input type="text" id="petName" name="petName" value="{{ pet.nome }}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Experiência com Pets: </label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="experience" value="Nenhuma" required> Nenhuma</label>
+                            <label><input type="radio" name="experience" value="Pouca" required> Pouca</label>
+                            <label><input type="radio" name="experience" value="Muita" required> Muita</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Formulário</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-info">
+                <div class="footer-contact">Recife - PE • contato@rondape.org • (81) 9XXXX-XXXX</div>
+            </div>
+            <div class="footer-stats">
+                <div class="social-links">Siga: Instagram • Facebook • WhatsApp</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script_form.js') }}" defer></script>
+</body>
+</html>

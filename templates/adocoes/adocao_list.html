@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adoções</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="site">
+  <header>
+    <div class="brand">
+      <div class="left-section">
+        <div class="logo"></div>
+        <div class="brand-name">Adoções Realizadas</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main admin-layout">
+    <section class="panel">
+      <h2>🏠 Formulários de Adoção</h2>
+
+      <input type="text" id="searchInput" placeholder="🔍 Buscar adoção..." class="search-bar" onkeyup="filtrarTabela()">
+
+      {% if adocoes %}
+      <table class="pet-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Usuário</th>
+            <th>Pet</th>
+            <th>Doado por</th>
+            <th>Adotado por</th>
+            <th>Testemunha</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for adocao in adocoes %}
+          <tr>
+            <td>{{ adocao.id_form_adocao }}</td>
+            <td>{{ adocao.usuario.nome }}</td>
+            <td>{{ adocao.pet.nome }}</td>
+            <td>{{ adocao.doado_por }}</td>
+            <td>{{ adocao.adotado_por }}</td>
+            <td>{{ adocao.testemunha }}</td>
+            <td>{{ adocao.data.strftime('%d/%m/%Y') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>Nenhuma adoção registrada.</p>
+      {% endif %}
+    </section>
+  </main>
+</div>
+
+<script>
+function filtrarTabela() {
+  const input = document.getElementById("searchInput");
+  const filtro = input.value.toLowerCase();
+  const linhas = document.querySelectorAll("table tbody tr");
+  linhas.forEach(linha => {
+    const texto = linha.textContent.toLowerCase();
+    linha.style.display = texto.includes(filtro) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>

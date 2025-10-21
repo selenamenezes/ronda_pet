@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulários de Interesse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="site">
+  <header>
+    <div class="brand">
+      <div class="left-section">
+        <div class="logo"></div>
+        <div class="brand-name">Formulários de Interesse</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main admin-layout">
+    <section class="panel">
+      <h2>💬 Formulários Recebidos</h2>
+
+      <input type="text" id="searchInput" placeholder="🔍 Buscar interesse..." class="search-bar" onkeyup="filtrarTabela()">
+
+      {% if interesses %}
+      <table class="pet-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome do Usuário</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Pet</th>
+            <th>Experiência</th>
+            <th>Espécie</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for interesse in interesses %}
+          <tr>
+            <td>{{ interesse.id_form_interesse }}</td>
+            <td>{{ interesse.usuario.nome.title() }}</td>
+            <td>{{ interesse.usuario.email }}</td>
+            <td>{{ interesse.usuario.telefone or '-' }}</td>
+            <td>{{ interesse.pet.nome.title() }}</td>
+            <td>{{ interesse.experiencia or '-' }}</td>
+            <td>{{ interesse.especie or interesse.pet.especie or '-' }}</td>
+            <td>{{ interesse.data.strftime('%d/%m/%Y') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>Nenhum formulário recebido.</p>
+      {% endif %}
+    </section>
+  </main>
+</div>
+
+<script>
+function filtrarTabela() {
+  const input = document.getElementById("searchInput");
+  const filtro = input.value.toLowerCase();
+  const linhas = document.querySelectorAll("table tbody tr");
+  linhas.forEach(linha => {
+    const texto = linha.textContent.toLowerCase();
+    linha.style.display = texto.includes(filtro) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ronda PET</title>
+  <meta name="description" content="ONG Ronda PET" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon_pata.ico') }}" type="image/x-icon">
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="left-section">
+          <div class="logo"></div>
+          <div class="brand-name">RONDA PET</div>
+        </div>
+        <nav aria-label="menu principal">
+          <div class="nav-links">
+            <nav aria-label="menu principal">
+          <div class="nav-links">
+            <a href="{{ url_for('quero_ajudar') }}">Quero Ajudar</a>
+            <a href="{{ url_for('eventos') }}">Eventos</a>
+            {% if session.get('user_id') %}
+              <!-- Usuário logado -->
+              <a class="sair" href="{{ url_for('logout') }}">Sair</a>
+              <!--<a class="cta" href="{{ url_for('formulario_adocao') }}">🐾 Quero Adotar</a>-->
+            {% else %}
+              <!-- Usuário NÃO logado -->
+              <a href="{{ url_for('login') }}">Login</a>
+              <!--<a class="cta" href="#" onclick="alert('Você precisa estar logado para adotar!');">🐾 Quero Adotar</a>-->
+            {% endif %}
+          </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside>
+        <div class="about">
+          <h3 id="titulo_adotar">Sobre a ONG</h3>
+          <p>Na <strong>Ronda PET</strong>, dedicamos nossa paixão ao <strong>resgate, tratamento e adoção
+              responsável</strong> de animais em situação de vulnerabilidade nas ruas de Recife.</p><br>
+          <p>Cada patinha resgatada representa uma história de transformação, onde o abandono dá lugar ao cuidado e o
+            sofrimento à esperança.</p><br>
+          <p>Guiados pela <strong>transparência absoluta</strong> e movidos pelo <strong>amor incondicional</strong>,
+            construímos pontes entre animais que precisam de um lar e pessoas dispostas a oferecer uma segunda chance.
+            Acreditamos que toda vida importa e que juntos podemos escrever finais felizes.</p>
+        </div>
+      </aside>
+
+      <section class="">
+        <section class="panel" id="adocao">
+          <section class="" id="sobre">
+            <div class="why-content">
+              <h2 id="titulo_adotar">Por que adotar?</h2>
+              <p>Adotar um animal é um ato que transforma vidas. Além de oferecer um lar, você contribui para a saúde
+                pública e dá oportunidade a um animal que foi resgatado. Adoção responsável inclui vacinação e
+                castração.</p>
+              <div class="features">
+                <span class="feat">Salva uma vida</span>
+                <span class="feat">Companhia e amor</span>
+                <span class="feat">Controle populacional</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="random-pet-section">
+            <h2 id="titulo_adotar">🐾 Motivos para adotar um pet</h2>
+            <div class="pet-card-api">
+              {% if random_pet %}
+                <img class="random-pet-img" src="{{ random_pet.url }}" alt="Imagem de {{ random_pet.type }} aleatório">
+              {% else %}
+                <!-- Fallback caso random_pet não exista -->
+                <div class="pet-type-badge cat-badge">Pet</div>
+                <img class="random-pet-img" src="{{ url_for('static', filename='images/fundo_pet.jpg') }}" alt="Imagem de pet">
+              {% endif %}
+              <br>
+              <button class="random-pet-btn" onclick="location.reload()"> Ainda não foi motivo suficiente?</button>
+            </div>
+          </section>
+          <h2 id="titulo_adotar">Disponíveis para adoção</h2>
+          <p class="panel-subtitle">Confira alguns animais resgatados. Clique em "Quero Adotar" para iniciar o contato
+            com a ONG.</p>
+
+          <div class="carousel-container">
+            <div class="carousel-track">
+              {% for pet in pets %}
+              <div class="carousel-slide">
+                <img src="{{ url_for('static', filename='images/pets/' + pet.imagem) }}" alt="Foto de {{ pet.nome }}">
+                <div class="carousel-caption">
+                  <h3>{{ pet.nome }}</h3>
+
+                  <div class="pet-info">
+                    <p><strong>Espécie:</strong> {{ pet.especie or 'Não informado' }}</p>
+                    <p><strong>Raça:</strong> {{ pet.raca or 'Não informada' }}</p>
+                    <p><strong>Gênero:</strong> {{ pet.genero or 'Não informado' }}</p>
+                    <p><strong>Idade:</strong> {{ pet.idade }} {{ 'ano' if pet.idade == 1 else 'anos' }}</p>
+                  </div>
+
+                  <a class="btn primary"
+                    href="{% if session.get('user_id') %}{{ url_for('formulario_interesse', pet_id=pet.id_pet) }}{% else %}#{% endif %}"
+                    {% if not session.get('user_id') %}onclick="alert('Você precisa estar logado!');"{% endif %}>
+                    Quero Adotar
+                  </a>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <button class="carousel-btn prev">‹</button>
+            <button class="carousel-btn next">›</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-info">
+        <div class="footer-contact">Recife - PE • contato@rondape.org • (81) 9XXXX-XXXX</div>
+      </div>
+      <div class="footer-stats">
+        <div class="social-links">Siga: Instagram • Facebook • WhatsApp</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+</html>

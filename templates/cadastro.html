@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_form.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon_pata.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="site">
+        <header>
+            <div class="brand">
+                <div class="left-section">
+                    <div class="logo"></div>
+                    <div class="brand-name">RONDA PET</div>
+                </div>
+                <nav>
+                    <div class="nav-links">
+                        <a href="{{ url_for('index') }}">Home</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container">
+                <h1 id="titulo_adotar_f">Cadastro</h1>
+                
+                <form id="adoptionForm" action="{{ url_for('cadastro') }}" method="POST">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Nome Completo:</label>
+                        <input type="text" id="fullName" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="required">Telefone:</label>
+                        <input type="tel" id="phone" name="telefone" placeholder="(81) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Endereço:</label>
+                        <input type="text" id="address" name="endereco" placeholder="Digite seu endereço completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">E-mail:</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha" class="required">Senha:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="senha" name="senha" placeholder="***" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('senha', this)">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmeSenha" class="required">Confirme a senha:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmeSenha" name="confirmar_senha" placeholder="***" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmeSenha', this)">👁️</button>
+                        </div>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="success">{{ message }}</div>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% endwith %}
+                    
+                    <button type="submit" class="submit-btn">Cadastrar</button>
+                    
+                    <!-- Link para login -->
+                    <p class="redirect-link">
+                        Já possui uma conta? <a href="{{ url_for('login') }}">Faça login aqui</a>
+                    </p>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-info">
+                <div class="footer-contact">Recife - PE • contato@rondape.org • (81) 9XXXX-XXXX</div>
+            </div>
+            <div class="footer-stats">
+                <div class="social-links">Siga: Instagram • Facebook • WhatsApp</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script_form.js') }}" defer></script>
+    <script>
+        function togglePassword(id, btn) {
+        const field = document.getElementById(id);
+        if (field.type === "password") {
+            field.type = "text";
+            btn.textContent = "🙈";
+        } else {
+            field.type = "password";
+            btn.textContent = "👁️";
+        }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pets Cadastrados</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="site">
+  <header>
+    <div class="brand">
+      <div class="left-section">
+        <div class="logo"></div>
+        <div class="brand-name">Gestão de Pets</div>
+      </div>
+      <nav>
+        <div class="nav-links">
+          <a href="{{ url_for('admin') }}">Painel</a>
+          <a href="{{ url_for('adicionar_pet') }}" class="btn primary">+ Novo Pet</a>
+          <a href="{{ url_for('logout') }}">Sair</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main admin-layout">
+    <section class="panel">
+      <h2>🐾 Pets Cadastrados</h2>
+
+      <input type="text" id="searchInput" placeholder="🔍 Buscar pet..." class="search-bar" onkeyup="filtrarTabela()">
+
+      {% if pets %}
+      <table class="pet-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Espécie</th>
+            <th>Raça</th>
+            <th>Idade</th>
+            <th>Gênero</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pet in pets %}
+          <tr>
+            <td>{{ pet.id_pet }}</td>
+            <td>{{ pet.nome }}</td>
+            <td>{{ pet.especie }}</td>
+            <td>{{ pet.raca }}</td>
+            <td>{{ pet.idade }}</td>
+            <td>{{ pet.genero }}</td>
+            <td>{{ pet.status }}</td>
+            <td>
+              <a href="{{ url_for('editar_pet', id_pet=pet.id_pet) }}" class="btn secondary">Editar</a>
+              <form action="{{ url_for('deletar_pet', id_pet=pet.id_pet) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn danger" onclick="return confirm('Deseja realmente excluir este pet?')">Excluir</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>Nenhum pet cadastrado.</p>
+      {% endif %}
+    </section>
+  </main>
+</div>
+
+<script>
+function filtrarTabela() {
+  const input = document.getElementById("searchInput");
+  const filtro = input.value.toLowerCase();
+  const linhas = document.querySelectorAll("table tbody tr");
+  linhas.forEach(linha => {
+    const texto = linha.textContent.toLowerCase();
+    linha.style.display = texto.includes(filtro) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>

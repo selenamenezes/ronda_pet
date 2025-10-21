@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ronda PET - Quero Ajudar</title>
+  <meta name="description" content="ONG Ronda PET" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon_pata.ico') }}" type="image/x-icon">
+</head>
+
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="left-section">
+          <div class="logo"></div>
+          <div class="brand-name">QUERO AJUDAR</div>
+        </div>
+
+        <nav aria-label="menu principal">
+          <div class="nav-links">
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('index') }}">Home</a>
+            {% else %}
+            <a href="{{ url_for('index') }}">Home</a>
+            {% endif %} 
+            <a href="{{ url_for('eventos') }}">Eventos</a>
+            {% if session.get('user_id') %}
+              <!-- Usuário logado -->
+              <a class="sair" href="{{ url_for('logout') }}">Sair</a>
+              <!--<a class="cta" href="{{ url_for('formulario_adocao') }}">🐾 Quero Adotar</a>-->
+            {% else %}
+              <!-- Usuário NÃO logado -->
+              <a href="{{ url_for('login') }}">Login</a>
+              <a class="cta" href="#" onclick="alert('Você precisa estar logado para adotar!');">🐾 Quero Adotar</a>
+            {% endif %}
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside>
+        <div class="about">
+          <h4 id="titulo_adotar">Sua doação faz a diferença na vida de muitos animais</h4>
+          <br>
+          <p>A nossa ONG trabalha diariamente para resgatar, cuidar e encontrar um lar seguro para animais
+            que foram <strong>abandonados</strong> ou vítimas de <strong>maus-tratos</strong>. Cada animal acolhido
+            recebe alimentação, cuidados veterinários,
+            vacinas, carinho e uma nova chance de viver com dignidade.</p><br>
+          <p>Todo esse trabalho só é possível graças ao apoio de pessoas que acreditam na nossa causa.
+            As doações nos ajudam a cobrir custos essenciais como ração, medicamentos, castrações,
+            tratamentos emergenciais e manutenção do abrigo.</p>
+          <br>
+          <p>Seja parte dessa rede de cuidado </p>
+          <p>Ajude a transformar realidades com a sua doação. </p>
+        </div>
+
+        <div class="sidebar-actions">
+        </div>
+      </aside>
+
+      <section class="">
+
+        <section class="panel" id="adocao">
+          <section class="" id="sobre">
+            <div class="why-content">
+              <h2 id="titulo_adotar">Como Ajudar? 🐾</h2>
+              <p>Existem muitas formas de apoiar o nosso trabalho e fazer a diferença na vida dos animais que
+                resgatamos.
+                Toda ajuda é bem-vinda e faz um enorme impacto no dia a dia da nossa ONG. Veja como você pode
+                contribuir:</p><br>
+              <p>
+              <h3>💰 Doações em dinheiro</h3>
+              </p>
+              <div class="features">
+                <ol class="expenses-list">
+                  <ol>As doações financeiras são fundamentais para manter nossas atividades. Elas nos permitem custear:
+                  </ol>
+                  <ol>• Atendimentos veterinários</ol>
+                  <ol>• Cirurgias e tratamentos emergenciais</ol>
+                  <ol>• Vacinas e vermífugos</ol>
+                  <ol>• Castrações</ol>
+                  <ol>• Compra de ração e medicamentos</ol>
+                  <ol>• Manutenção do abrigo</ol>
+                  <ol><a href="http://link.mercadopago.com.br/ongrondapet">clique aqui para ajudar!</a></ol>
+                </ol>
+              </div><br>
+              <div>
+                <p>
+                <h3>🎁 Doação de itens</h3>
+                </p>
+                <ol class="expenses-items">
+                  <ol>• Ração (para cães e gatos)</ol>
+                  <ol>• Medicamentos e suplementos</ol>
+                  <ol>• Tapetes higiênicos</ol>
+                  <ol>• Areia para gatos</ol>
+                  <ol>• Produtos de limpeza</ol>
+                  <ol>• Cobertores, toalhas e caminhas</ol>
+                  <ol>• Brinquedos e coleiras</ol>
+                  <ol>• Esses itens podem ser entregues diretamente no abrigo ou em pontos de coleta parceiros.</ol>
+                </ol>
+              </div>
+            </div>
+    </main>
+    <footer>
+      <div class="footer-info">
+        <div class="footer-contact">Recife - PE • contato@rondape.org • (81) 9XXXX-XXXX</div>
+      </div>
+      <div class="footer-stats">
+        <div class="social-links">Siga: Instagram • Facebook • WhatsApp</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+
+</html>

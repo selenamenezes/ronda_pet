@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ronda PET</title>
+  <meta name="description" content="ONG Ronda PET" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon_pata.ico') }}" type="image/x-icon">
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="left-section">
+          <div class="logo"></div>
+          <div class="brand-name"></div>
+        </div>
+
+        <nav aria-label="menu principal">
+          <div class="nav-links">
+            <a href="{{ url_for('admin') }}">Painel</a>
+            <a href="{{ url_for('listar_pets') }}">Pets</a>
+            <a href="{{ url_for('listar_adotantes') }}">Adotantes</a>
+            <a href="{{ url_for('listar_interesses') }}">Interesses</a>
+            <a href="{{ url_for('listar_adocoes') }}">Adoções</a>
+            <a href="{{ url_for('logout') }}" class="sair">Sair</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main admin-layout">
+      <section class="panel" id="admin-dashboard">
+        <h2 id="titulo_adotar">Painel do Administrador</h2>
+        <div style="margin-top: 10px; text-align: right;">
+          <a href="{{ url_for('static', filename='images/qrcode_adocao.png') }}" target="_blank">
+            <button class="btn">📱 Ver QR Code do Formulário de Adoção</button>
+          </a>
+        </div>
+        <p class="panel-subtitle">
+          Bem-vindo(a), {{ session.get('user_nome') }}! Aqui você pode gerenciar os cadastros da ONG.
+        </p>
+
+        <!-- Cards de resumo -->
+        <div class="admin-cards">
+          <div class="card">
+            <h3>🐾 Pets Cadastrados</h3>
+            <p>{{ total_pets }} registros</p>
+            <a href="{{ url_for('listar_pets') }}" class="btn small">Ver Pets</a>
+          </div>
+
+          <div class="card">
+            <h3>🏠 Disponíveis para Adoção</h3>
+            <p>{{ pets_disponiveis }} pets</p>
+            <a href="{{ url_for('listar_pets') }}" class="btn small">Gerenciar</a>
+          </div>
+
+          <div class="card">
+            <h3>👩‍🦰 Adotantes</h3>
+            <p>{{ total_adotantes }} cadastrados</p>
+            <a href="{{ url_for('listar_adotantes') }}" class="btn small">Ver Adotantes</a>
+          </div>
+
+          <div class="card">
+            <h3>💬 Formulários de Interesse</h3>
+            <p>{{ total_interesses }} recebidos</p>
+            <a href="{{ url_for('listar_interesses') }}" class="btn small">Ver Interesses</a>
+          </div>
+        </div>
+
+        <!-- Tabela de pets -->
+        <div class="pet-table-section">
+          <h3>Lista de Pets</h3>
+          {% if pets %}
+          <table class="pet-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Espécie</th>
+                <th>Raça</th>
+                <th>Idade</th>
+                <th>Gênero</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for pet in pets %}
+              <tr>
+                <td>{{ pet.id_pet }}</td>
+                <td>{{ pet.nome }}</td>
+                <td>{{ pet.especie }}</td>
+                <td>{{ pet.raca }}</td>
+                <td>{{ pet.idade }}</td>
+                <td>{{ pet.genero }}</td>
+                <td>
+                  {% if pet.status == 'Disponível' %}
+                    <span class="status disponivel">Disponível</span>
+                  {% else %}
+                    <span class="status adotado">Adotado</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="sem-pets">Nenhum pet cadastrado ainda.</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+      <div class="footer-info">
+        <div class="footer-contact">Recife - PE • contato@rondape.org • (81) 9XXXX-XXXX</div>
+      </div>
+      <div class="footer-stats">
+        <div class="social-links">Siga: Instagram • Facebook • WhatsApp</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+</html>
